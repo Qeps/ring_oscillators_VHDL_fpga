@@ -467,60 +467,6 @@ Ocena wzrokowa mapy stanowi wstępny etap diagnostyki. Sformalizowaniem tej
 samej informacji jest omawiany wyżej test $\chi^2$ dla par słów, o liczbie
 stopni swobody $2^{2k}-1$.
 
-\section{Analiza słów wielobitowych i mapy dwuwymiarowe}
-
-Uogólnieniem analizy pojedynczych bitów jest badanie rozkładu słów
-$k$-bitowych. Grupując strumień w słowa $w_j \in \{0,\dots,2^k-1\}$ i
-zestawiając liczby ich wystąpień $O_m$ z wartością oczekiwaną
-$E = M/2^k$ (gdzie $M$ jest liczbą słów), otrzymuje się statystykę
-%
-\begin{equation}
-  \chi^2 = \sum_{m=0}^{2^k-1} \frac{(O_m - E)^2}{E}
-  \;\sim\; \chi^2_{2^k-1},
-  \label{eq:chi2-slowa}
-\end{equation}
-%
-która pozwala testować jednostajność rozkładu słów (test serii, w wariantach
-literaturowych określany też jako \emph{serial test} lub \emph{poker test}).
-Bezpośrednie oszacowanie entropii z częstości słów, $\hat{H} = -\sum_m
-\hat{q}_m \log_2 \hat{q}_m$, jest obciążone w dół i wymaga korekty
-Millera--Madowa rzędu $(2^k-1)/(2M\ln 2)$ z tego względu wiarygodna
-estymacja wymaga $M \gg 2^k$, co ogranicza praktycznie osiągalne $k$.
-
-Uzupełnieniem analizy liczbowej jest reprezentacja graficzna w postaci
-\textbf{mapy dwuwymiarowej}, konstruowanej przez naniesienie na płaszczyznę
-par kolejnych słów
-%
-\begin{equation}
-  \big(w_j,\, w_{j+d}\big), \qquad j = 1,\dots,M-d,
-  \label{eq:mapa2d}
-\end{equation}
-%
-gdzie $d$ jest przyjętym opóźnieniem. Metoda ta jest odpowiednikiem
-rekonstrukcji przestrzeni fazowej metodą opóźnień czasowych, stosowanej
-w analizie układów dynamicznych: dla źródła idealnego punkty wypełniają
-kwadrat $[0,2^k)^2$ równomiernie, a dla źródła zawierającego składową
-deterministyczną - układają się w struktury geometryczne. Wartość
-diagnostyczna map wynika stąd, że ujawniają one zależności
-\emph{nieliniowe}, wobec których funkcja autokorelacji pozostaje ślepa,
-a ich typowe wzorce mają bezpośrednią interpretację układową:
-
-\begin{itemize}
-  \item \textbf{linie ukośne} - zależność funkcyjna między słowami
-        odległymi o $d$, czyli deterministyczne odwzorowanie stanu.
-  \item \textbf{prążki poziome lub pionowe} - niejednorodność rozkładu
-        brzegowego słów (uprzywilejowane wartości), wykrywalna również
-        testem \eqref{eq:chi2-slowa}.
-  \item \textbf{zagęszczenie wokół przekątnej} - dodatnia korelacja
-        kolejnych słów, odpowiadająca pamięci źródła.
-  \item \textbf{regularna krata} - okresowość strumienia, wskazująca na
-        skończony i krótki cykl efektywny.
-\end{itemize}
-
-Ocena wzrokowa mapy stanowi wstępny etap diagnostyki, sformalizowaniem tej
-samej informacji jest omawiany wyżej test $\chi^2$ dla par słów, o liczbie
-stopni swobody $2^{2k}-1$.
-
 \section{Kondycjonowanie strumienia i metoda von Neumanna}
 
 Ponieważ surowy strumień ze źródła fizycznego jest z reguły obciążony,
